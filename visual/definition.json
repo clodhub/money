@@ -1,0 +1,28 @@
+{
+  "id": "com.clodhub.money",
+  "name": "Money",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/money",
+  "version": "0.1.0",
+  "ports": [
+    {
+      "id": "money",
+      "name": "Money",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/money",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": [
+    {
+      "id": "currency",
+      "name": "Currency",
+      "type": "string",
+      "required": false,
+      "secret": false,
+      "default": "EUR"
+    }
+  ]
+}

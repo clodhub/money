@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "money-connected",
+  "title": "Money: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.money",
+      "name": "Money",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/money",
+      "version": "0.1.0",
+      "ports": [
+        {
+          "id": "money",
+          "name": "Money",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/money",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": [
+        {
+          "id": "currency",
+          "name": "Currency",
+          "type": "string",
+          "required": false,
+          "secret": false,
+          "default": "EUR"
+        }
+      ]
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "money",
+          "name": "Money",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/money",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Money",
+      "definition": "com.clodhub.money",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "money"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "money"
+      }
+    }
+  ]
+}

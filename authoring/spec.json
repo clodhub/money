@@ -1,0 +1,271 @@
+{
+  "name": "money",
+  "version": "0.1.0",
+  "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
+  "title": "Money",
+  "description": "Money as whole numbers of a currency's minor unit: formatting by language with Intl.NumberFormat, reading prices written in text, ISO 4217 minor digits and percentages, the same in the browser and on the server.",
+  "facilities": [
+    {
+      "id": "money",
+      "description": "Format amounts in minor units for a language, read written prices such as 85 €, €85, CHF 60 or 1.200,00 €, convert between units and minor units, and take percentages"
+    }
+  ],
+  "provides": [
+    {
+      "id": "money",
+      "type": "com.clodhub/money",
+      "version": "1.0.0",
+      "path": "interfaces/money.json"
+    }
+  ],
+  "requires": [],
+  "collect": [
+    {
+      "id": "currency",
+      "type": "string",
+      "grammar": "environment",
+      "required": false,
+      "secret": false,
+      "default": "EUR"
+    }
+  ],
+  "dependencies": [],
+  "tools": {
+    "node": "26.5"
+  },
+  "suites": [
+    {
+      "id": "web",
+      "argv": [
+        "node",
+        "--test",
+        "tests/web.test.ts"
+      ]
+    }
+  ],
+  "templates": [
+    "implementation/web/settings.ts"
+  ],
+  "text": {
+    "purpose": "Every price, deposit, gift card and discount in the web shop is an amount of money. This component keeps amounts as whole numbers of the currency's minor unit (3750 is 37.50 EUR), so sums and percentages never meet binary fractions, and gives the shop one way to show them (`formatMoney`, by language through Intl.NumberFormat: €37.50 in English, 37,50 € in Spanish), one way to read the prices the owner writes in the catalogue (`parseMoney`: 85 €, €85, 37,50 €, 1.200,00 €, £60, CHF 60) and the currency's ISO 4217 minor digits (`minorDigits`, `fromMajor`, `toMajor`), with `percentOf` for deposits and discounts.",
+    "userInputs": "`currency` is the shop's currency as an upper-case ISO 4217 code (EUR, GBP, CHF, USD, JPY ...). It is the default of `parseMoney` and what the application passes to `formatMoney` and to the components that charge.",
+    "integration": "Import from the entry modules only: `components/<slot>/web/index.ts` in pages and `components/<slot>/server/index.ts` in route handlers (the same functions). The application reads the currency with `installedSettings().currency` and passes it on: to `formatMoney(amount, currency, language)` wherever an amount is shown, to the catalogue builder as `parsePrice: parseMoney` with `currency`, and to the payment and booking components. Amounts stay integers end to end; convert with `fromMajor` only where a person types units.",
+    "infrastructure": "No service or account: pure functions in the application's own code, in the browser and on the server. Intl.NumberFormat comes with Node and every current browser.",
+    "verification": "`tests/web.test.ts` checks the settings template, that the server entry module is the web one, the source's three ways of writing euros (formatEuros, formatPrice and the emails' two decimals) reproduced through options, price cells read as minor units, the shop's price forms in their own currency only, separators, signs, scripts and minus signs, conversions and percentages, and the example. The class suite (`classes/money-class/check.mjs`) checks the shared contract: settings, minor digits, conversions, rounding, formatting in English and Spanish in euros and pounds with and without minor digits, reading prices, and that what `formatMoney` writes reads back as the same amount in six languages and four currencies.",
+    "scenarios": "Example Studio shows \"Relaxing Massage, 60 min: €75\" on its English pages and \"75 €\" on its Spanish ones from the same 7500, reads \"75,00 €\" from its catalogue file, and asks a deposit of `percentOf(7500, 50)`, 3750, shown as €37.50. A shop in Zurich sets `currency` CHF and writes \"CHF 60\" in its catalogue.",
+    "updates": "Patch updates replace the files only; the component keeps no data. Removing it means replacing every call with another implementation of the money class, which has the same functions."
+  },
+  "agentInstructions": "Select this component for the money slot of every web shop. Set `currency` from the shop's currency question (upper-case ISO 4217: EUR, GBP, CHF, USD ...). Connect the provided `money` to the catalogue (as its `parsePrice` and `currency`) and to the booking, gift card, member pricing and payment components that need the currency. Never store or send amounts as decimals: they are integers of minor units.",
+  "developerInstructions": "Nothing to supply. Show amounts with `formatMoney(amount, installedSettings().currency, language)`; for the sign before the number in every language (€37,50) add `{ symbolBefore: true }`, for no thousands separators `{ grouping: false }`, for whole units only `{ wholeUnits: \"always\" }`. Write catalogue prices with the shop's currency sign or code next to the number (60 €, €60, CHF 60): a number without it is not a price.",
+  "suitability": {
+    "format": 1,
+    "jobs": [
+      "money"
+    ],
+    "profiles": [
+      {
+        "id": "any",
+        "load": {},
+        "cost": "none",
+        "regions": [
+          "any"
+        ],
+        "compliance": []
+      }
+    ],
+    "notes": "A library of pure functions: it runs wherever the shop's code runs and has no provider."
+  },
+  "infrastructure": {
+    "accounts": [],
+    "deployedReason": "No deployed service: pure functions in the application's own browser and server code."
+  },
+  "modules": {
+    "web": "web/index.ts",
+    "server": "server/index.ts"
+  },
+  "toolchains": {
+    "server": [
+      {
+        "name": "node",
+        "versionRange": ">=26.5.0 <27.0.0",
+        "probe": [
+          "node",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "node"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "OpenJS.NodeJS"
+          ],
+          "linux": null
+        },
+        "manual": "Without the package manager, install Node 26 from nodejs.org (the installer, or the zip or tar archive with its folder put first on PATH); on Linux also from the NodeSource repository."
+      }
+    ],
+    "web": [
+      {
+        "name": "node",
+        "versionRange": ">=26.5.0 <27.0.0",
+        "probe": [
+          "node",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "node"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "OpenJS.NodeJS"
+          ],
+          "linux": null
+        },
+        "manual": "Without the package manager, install Node 26 from nodejs.org (the installer, or the zip or tar archive with its folder put first on PATH); on Linux also from the NodeSource repository."
+      }
+    ]
+  },
+  "upstream": [],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=26.5.0 <27.0.0"
+    },
+    "frameworks": {},
+    "dependencies": [],
+    "styles": {
+      "scope": "none",
+      "namespaces": [],
+      "conflicts": []
+    }
+  },
+  "maintenance": {
+    "owners": [
+      "Level N Ltd"
+    ],
+    "contact": "https://github.com/clodhub/money/issues",
+    "repository": "https://github.com/clodhub/money",
+    "updates": {
+      "source": "https://github.com/clodhub/money/releases",
+      "strategy": "manual"
+    }
+  },
+  "classes": [
+    {
+      "reference": {
+        "name": "pkg:clod/com.clodhub/money-class",
+        "version": "1.0.0",
+        "digest": "e93d0269e6ac25867cb8dc9609c7691ebe27b91cc2bb37246bab8898c9fa2bd8"
+      },
+      "descriptor": {
+        "format": 3,
+        "name": "pkg:clod/com.clodhub/money-class",
+        "version": "1.0.0",
+        "title": "Money",
+        "summary": "Amounts in a currency's minor units: formatting by language, reading written prices, minor digits and percentages",
+        "category": "commerce/catalogue-and-pricing",
+        "presentation": "none",
+        "provides": [
+          {
+            "type": "com.clodhub/money",
+            "version": "1.0.0",
+            "path": "classes/money-class/money.json",
+            "modules": {
+              "web": [
+                "web/index.ts"
+              ],
+              "server": [
+                "server/index.ts"
+              ]
+            }
+          }
+        ],
+        "requires": [],
+        "settings": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "inventory": [
+          {
+            "path": "classes/money-class/check.mjs",
+            "digest": "f640502ceed2c38811cc65bde273eb4a674fe832e32a9ea411fc9a26429d91e5"
+          },
+          {
+            "path": "classes/money-class/money.json",
+            "digest": "559e6886976304022c2d24fa7cda09b7825014af8b05b463e5c315ca67383cd8"
+          },
+          {
+            "path": "classes/money-class/runtime.mjs",
+            "digest": "1d85f0dae92d5c6c859cd48a4211a933718ae3e168554a2b00806183c4b661f0"
+          }
+        ],
+        "verification": [
+          {
+            "id": "shared",
+            "root": "package",
+            "argv": [
+              "node",
+              "classes/money-class/check.mjs"
+            ],
+            "cwd": ".",
+            "prepare": [],
+            "tools": {
+              "node": "26.5"
+            },
+            "fixtures": [
+              "classes/money-class/check.mjs"
+            ],
+            "locks": [],
+            "network": false,
+            "timeoutSeconds": 60,
+            "expectedExit": 0,
+            "scope": "required-local",
+            "requirements": []
+          }
+        ]
+      }
+    }
+  ],
+  "implements": [
+    {
+      "name": "pkg:clod/com.clodhub/money-class",
+      "version": "1.0.0",
+      "digest": "e93d0269e6ac25867cb8dc9609c7691ebe27b91cc2bb37246bab8898c9fa2bd8"
+    }
+  ],
+  "release": {
+    "channel": "features",
+    "fixes": []
+  },
+  "images": [],
+  "vulnerabilityWaivers": [],
+  "supportedPlatforms": [
+    "server",
+    "web"
+  ],
+  "licence": "Apache-2.0",
+  "licenceFile": "LICENCE",
+  "noticeFile": "NOTICE",
+  "platforms": [
+    "server",
+    "web"
+  ]
+}
