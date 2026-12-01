@@ -42,7 +42,7 @@ No service or account: pure functions in the application's own code, in the brow
 - `node --test tests/web.test.ts` (web, required-local; tools: node 26.5)
 
 ## Scenarios and presentation
-Example Studio shows "Relaxing Massage, 60 min: €75" on its English pages and "75 €" on its Spanish ones from the same 7500, reads "75,00 €" from its catalogue file, and asks a deposit of `percentOf(7500, 50)`, 3750, shown as €37.50. A shop in Zurich sets `currency` CHF and writes "CHF 60" in its catalogue.
+Example Shop shows "Example service 1, 60 min: €75" on its English pages and "75 €" on its Spanish ones from the same 7500, reads "75,00 €" from its catalogue file, and asks a deposit of `percentOf(7500, 50)`, 3750, shown as €37.50. A shop in Zurich sets `currency` CHF and writes "CHF 60" in its catalogue.
 
 ## Updates and removal
 Patch updates replace the files only; the component keeps no data. Removing it means replacing every call with another implementation of the money class, which has the same functions.

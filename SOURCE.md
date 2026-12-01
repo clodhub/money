@@ -14,4 +14,4 @@ The source has no money module of its own: euros are numbers of whole euros in t
 - `implementation/web/settings.ts`: new; the settings template clod renders at install.
 - `implementation/web/index.ts`, `implementation/server/index.ts`: new; the entry modules (the server's is the web one).
 - `tests/web.test.ts`: new; repeats the source's formats and price forms against the component.
-- `examples/consumer.ts`: new, with Example Studio's prices.
+- `examples/consumer.ts`: new, with Example Shop's prices.

@@ -3,7 +3,7 @@
 ## For the agent
 Select this component for the money slot of every web shop. Set `currency` from the shop's currency question (upper-case ISO 4217: EUR, GBP, CHF, USD ...). Connect the provided `money` to the catalogue (as its `parsePrice` and `currency`) and to the booking, gift card, member pricing and payment components that need the currency. Never store or send amounts as decimals: they are integers of minor units.
 
-- Select package `pkg:clod/com.clodhub/money` version `0.1.0`.
+- Select package `pkg:clod/com.clodhub/money` version `0.2.0`.
 - Settings to configure:
   - `currency` (string, environment; optional; default `EUR`)
 - Connect the provided `money` (version 1.0.0) to the components that require it: the shop catalogue and the booking components.

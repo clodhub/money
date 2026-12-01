@@ -77,7 +77,7 @@ test("parsePrice price cells read as minor units", () => {
   assert.equal(parseMoney("Small area", "EUR"), null);
 });
 
-test("parseMoney reads the ways Example Studio's prices are written, in the shop's currency only", () => {
+test("parseMoney reads the ways Example Shop's prices are written, in the shop's currency only", () => {
   assert.equal(parseMoney("£60", "GBP"), 6000);
   assert.equal(parseMoney("60 €", "EUR"), 6000);
   assert.equal(parseMoney("€60", "EUR"), 6000);
@@ -130,8 +130,8 @@ test("conversions, minor digits and percentages", () => {
   assert.equal(percentOf(7500, 150), 11250);
 });
 
-test("the example lists Example Studio's prices with their deposits", () => {
+test("the example lists Example Shop's prices with their deposits", () => {
   assert.deepEqual(priceList("en"), [
-    "Relaxing Massage, 45 min: €60 (deposit €30)", "Relaxing Massage, 60 min: €75 (deposit €37.50)", "Deep Facial, 60 min: €80 (deposit €40)"]);
-  assert.equal(priceList("es")[1], "Relaxing Massage, 60 min: 75\u00a0€ (deposit 37,50\u00a0€)");
+    "Example service 1, 45 min: €60 (deposit €30)", "Example service 1, 60 min: €75 (deposit €37.50)", "Example service 2, 60 min: €80 (deposit €40)"]);
+  assert.equal(priceList("es")[1], "Example service 1, 60 min: 75\u00a0€ (deposit 37,50\u00a0€)");
 });
